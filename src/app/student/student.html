@@ -1,0 +1,36 @@
+<h2>Student Details</h2>
+<!--Interploation-->
+<p><b>Name:</b>{{student.name}}</p>
+<p><b>Age:</b>{{student.age}}</p>
+<p><b>Course:</b>{{student.course}}</p>
+<hr>
+<!--Two way data binding-->
+
+<label>
+    Name:
+</label>
+<input type="text" [(ngModel)]="student.name" />
+<br><br>
+
+<label>
+    Age:
+</label>
+<input type="number" [(ngModel)]="student.age" (input)="updateEligibilty()">
+<br><br>
+
+<label>Course:</label>
+<input type="text" [(ngModel)]="student.course">
+<br><br>
+
+<!--Button Click event-->
+
+<button (click)="showAlert()">Submit</button>
+<hr>
+<!--*ngIf directives-->
+<p *ngIf="isEligible" style="color: green;">
+    You are eligible
+</p>
+<p *ngIf="!isEligible" style="color: red;">
+     You are not eligible
+     </p>
+    
